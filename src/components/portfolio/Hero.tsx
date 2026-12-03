@@ -1,3 +1,4 @@
+import { BrandLogo } from "./BrandLogo";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, MapPin, Sparkles, Send } from "lucide-react";
 import { siPython, siJavascript, siMysql, siOpenjdk, siCplusplus, siPandas } from "simple-icons";
@@ -49,9 +50,7 @@ function Portrait() {
           ) : (
             <div className="grid size-full place-items-center">
               <div className="bg-grid absolute inset-0 opacity-60" />
-              <span className="text-gradient relative font-display text-6xl font-bold sm:text-7xl">
-                {profile.initials}
-              </span>
+              <BrandLogo className="relative size-28 sm:size-36" />
             </div>
           )}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 animate-scan bg-gradient-to-b from-transparent via-cyan/15 to-transparent" />
@@ -175,7 +174,7 @@ export function Hero() {
             className="text-[2.6rem] font-semibold leading-[1.1] text-foreground sm:text-6xl lg:text-[3.7rem]"
           >
             {profile.firstName}<br />
-            <span className="text-gradient">{profile.name.slice(profile.firstName.length).trim()}</span>
+            <span className="text-gradient name-hover">{profile.name.slice(profile.firstName.length).trim()}</span>
           </motion.h1>
           <p className="mt-5 max-w-xl font-display text-lg text-foreground sm:text-xl">{profile.headline}</p>
 

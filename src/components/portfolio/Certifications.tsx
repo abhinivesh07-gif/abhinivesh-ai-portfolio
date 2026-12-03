@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import { BadgeCheck, CalendarDays, Building2, ExternalLink, ScrollText, SlidersHorizontal, X } from "lucide-react";
 import { certifications } from "@/data/portfolio";
@@ -80,7 +81,7 @@ export function Certifications() {
       <div className="grid gap-5 sm:grid-cols-2">
         {shown.map((c, i) => (
           <Reveal key={c.title} delay={(i % 2) * 0.1}>
-            <article className="group glass border-gradient flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-glow-violet">
+            <article className={cn("group glass border-gradient relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-glow-violet", c.url && "cursor-pointer focus-within:ring-2 focus-within:ring-cyan/50")}>
               <div className="relative aspect-[16/9] overflow-hidden border-b border-glass-border bg-surface">
                 {c.image ? (
                   <img
@@ -108,7 +109,21 @@ export function Certifications() {
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start gap-3">
                   <BadgeCheck className="mt-1 size-5 shrink-0 text-cyan" />
-                  <h3 className="text-lg font-semibold leading-snug text-foreground">{c.title}</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-foreground">
+                    {c.url ? (
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="outline-hidden after:absolute after:inset-0 after:z-10 after:content-['']"
+                        aria-label={`Open certificate: ${c.title}`}
+                      >
+                        {c.title}
+                      </a>
+                    ) : (
+                      c.title
+                    )}
+                  </h3>
                 </div>
                 {(c.issuer || c.date) && (
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 pl-8 text-sm text-muted-foreground">
@@ -137,9 +152,15 @@ export function Certifications() {
                   </div>
                 )}
                 <div className="mt-auto pl-8 pt-6">
-                  <LinkButton href={c.url} size="sm" className="rounded-full px-4">
-                    View Certificate <ExternalLink />
-                  </LinkButton>
+                  {c.url ? (
+                    <span aria-hidden className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow transition-transform duration-300 group-hover:translate-x-1">
+                      View Certificate <ExternalLink className="size-4" />
+                    </span>
+                  ) : (
+                    <LinkButton href="" size="sm" className="rounded-full px-4">
+                      View Certificate <ExternalLink />
+                    </LinkButton>
+                  )}
                 </div>
               </div>
             </article>

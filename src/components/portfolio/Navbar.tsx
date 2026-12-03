@@ -4,13 +4,12 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navItems, profile } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "./BrandLogo";
 
 export function Logo() {
   return (
     <a href="#home" className="group flex items-center gap-2.5" aria-label={`${profile.name} — home`}>
-      <span className="relative grid size-9 place-items-center rounded-xl bg-gradient-brand font-display text-sm font-bold text-primary-foreground shadow-glow transition-transform duration-500 group-hover:rotate-6">
-        {profile.initials}
-      </span>
+      <BrandLogo className="size-9" />
       <span className="hidden font-display text-[0.95rem] font-semibold tracking-tight text-foreground sm:block">
         {profile.firstName}
         <span className="text-cyan">.</span>
@@ -71,7 +70,7 @@ export function Navbar() {
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  "nav-glow relative rounded-full px-3 py-1.5 text-[0.82rem] font-medium transition-colors",
+                  "nav-glow nav-underline relative rounded-full px-3 py-1.5 text-[0.82rem] font-medium transition-colors",
                   active === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >

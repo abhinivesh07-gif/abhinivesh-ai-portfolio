@@ -92,12 +92,31 @@ export function Contact() {
     defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
+  const [honeypot, setHoneypot] = useState("");
+  const [lastSent, setLastSent] = useState<{ key: string; at: number } | null>(null);
+
   const onSubmit = async (values: ContactValues) => {
+    // Bots fill hidden fields; pretend success without storing anything.
+    if (honeypot) {
+      reset();
+      setSent(true);
+      return;
+    }
+    const key = `${values.email}|${values.subject}|${values.message}`.toLowerCase();
+    if (lastSent && Date.now() - lastSent.at < 60_000) {
+      toast.error(
+        lastSent.key === key
+          ? "This message was already sent."
+          : "Please wait a minute before sending another message.",
+      );
+      return;
+    }
     const { error } = await supabase.from("contact_messages").insert(values);
     if (error) {
       toast.error("Your message couldn't be sent. Please try again in a moment.");
       return;
     }
+    setLastSent({ key, at: Date.now() });
     reset();
     setSent(true);
     toast.success("Message sent! I'll get back to you soon.");
@@ -175,6 +194,17 @@ export function Contact() {
                   className="space-y-5"
                   aria-label="Contact form"
                 >
+                  <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="name" label="Name" error={errors.name?.message}>
                       <input

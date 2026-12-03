@@ -9,3 +9,5 @@
 - [x] Installable Android app (PWA) with offline support and Install App button
 - [ ] Profile photo in hero — waiting on owner to upload it
 - [ ] Connect Smart Study Planner APK download — owner does not know the URL; needs the actual APK file or HTTPS download link (button hidden; Live Demo retained)
+
+- [ ] Contact email alerts: waiting on owner buying a domain (messages are saved meanwhile)
