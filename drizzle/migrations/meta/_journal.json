@@ -15,6 +15,13 @@
       "when": 1795335518712,
       "tag": "0001_harden_contact_messages_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797006945234,
+      "tag": "0002_create_editable_certificates_and_owner_roles",
+      "breakpoints": true
     }
   ]
 }

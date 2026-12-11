@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Owner-only certificate editor: live database updates, certificate uploads, and automatic GitHub content commits
+
 - [x] Cinematic intro, upgraded hero, card interactions, achievement counters, and responsive/accessibility verification
 
 - [x] AI certificate finder in Certifications (visitors describe a certificate; AI picks and explains matches)
