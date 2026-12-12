@@ -1,7 +1,9 @@
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
-import { BadgeCheck, CalendarDays, Building2, ExternalLink, ScrollText, SlidersHorizontal, X } from "lucide-react";
-import { certifications } from "@/data/portfolio";
+import { Link } from "@tanstack/react-router";
+import { BadgeCheck, CalendarDays, Building2, ExternalLink, ScrollText, Settings, SlidersHorizontal, X } from "lucide-react";
+import { useCertificates } from "@/hooks/use-certificates";
+import { certificateResourceUrl } from "@/lib/certificates";
 import { Reveal, Section, SectionHeading } from "./primitives";
 import { LinkButton } from "./LinkButton";
 import { CertificateFinder } from "./CertificateFinder";
@@ -17,9 +19,10 @@ import {
 const ALL = "all";
 
 export function Certifications() {
+  const { data: certificates } = useCertificates();
   const [filters, setFilters] = useState<CertificateFilters>(NO_FILTERS);
-  const options = useMemo(() => getCertificateFilterOptions(certifications), []);
-  const shown = useMemo(() => filterCertificates(certifications, filters), [filters]);
+  const options = useMemo(() => getCertificateFilterOptions(certificates), [certificates]);
+  const shown = useMemo(() => filterCertificates(certificates, filters), [certificates, filters]);
   const active = Boolean(filters.issuer || filters.topic || filters.year);
 
   return (
@@ -35,12 +38,15 @@ export function Certifications() {
         description="Courses and programs I've completed beyond the curriculum."
       />
       <Reveal>
-        <CertificateFinder />
+        <CertificateFinder certificates={certificates} />
       </Reveal>
       <div className="glass mb-6 flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:flex-wrap sm:items-center">
         <span className="flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-muted-foreground">
           <SlidersHorizontal className="size-4 text-cyan" /> FILTER
         </span>
+        <Button asChild variant="ghost" size="sm" className="rounded-full text-cyan sm:ml-auto">
+          <Link to="/admin/certificates"><Settings /> Manage certificates</Link>
+        </Button>
         <FilterSelect
           label="Issuer"
           value={filters.issuer}
@@ -59,7 +65,7 @@ export function Certifications() {
           options={options.years}
           onChange={(year) => setFilters((f) => ({ ...f, year }))}
         />
-        <div className="flex items-center justify-between gap-3 sm:ml-auto">
+        <div className="flex items-center justify-between gap-3">
           <span className="text-sm text-muted-foreground" aria-live="polite">
             Showing {shown.length} of {certifications.length}
           </span>
@@ -80,12 +86,12 @@ export function Certifications() {
       )}
       <div className="grid gap-5 sm:grid-cols-2">
         {shown.map((c, i) => (
-          <Reveal key={c.title} delay={(i % 2) * 0.1}>
+          <Reveal key={c.id} delay={(i % 2) * 0.1}>
             <article className={cn("group glass border-gradient relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-glow-violet", c.url && "cursor-pointer focus-within:ring-2 focus-within:ring-cyan/50")}>
               <div className="relative aspect-[16/9] overflow-hidden border-b border-glass-border bg-surface">
                 {c.image ? (
                   <img
-                    src={c.image}
+                    src={certificateResourceUrl(c.image)}
                     alt={`${c.title} certificate`}
                     loading="lazy"
                     decoding="async"
@@ -112,7 +118,7 @@ export function Certifications() {
                   <h3 className="text-lg font-semibold leading-snug text-foreground">
                     {c.url ? (
                       <a
-                        href={c.url}
+                        href={certificateResourceUrl(c.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="outline-hidden after:absolute after:inset-0 after:z-10 after:content-['']"

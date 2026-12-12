@@ -1,10 +1,13 @@
 # How to edit this portfolio
 
-Everything about you lives in **one file**: `src/data/portfolio.ts`.
-Components only read from it, so you never need to touch the design code.
+Most personal content lives in **one file**: `src/data/portfolio.ts`.
+Certificates are easier: use **Manage certificates** in the Certifications section,
+sign in with your owner Google account, then add, edit, upload, delete or reorder them.
+Each certificate save updates the live collection and automatically copies
+`src/data/certificates.json` to your GitHub repository.
 
-After you save a change, Lovable pushes it to your connected GitHub repository
-by itself, and the live site updates when you publish again.
+After you save a change to other content, Lovable pushes it to your connected
+GitHub repository by itself, and the live site updates when you publish again.
 
 ## The one rule
 
@@ -15,51 +18,22 @@ A link you don't have yet stays `""` (empty). The site then shows a tidy
 
 ## Certificates
 
-Find the `certifications` array. One card = one object:
+Use the portfolio's **Manage certificates** button. The owner editor supports:
 
-```ts
-{
-  title: "AI Fundamentals: Foundations for Understanding AI",
-  topics: ["AI & ML"],          // filter chips: add or rename freely
-  issuer: "IBM SkillsBuild",    // shows next to the building icon
-  date: "Nov 2026",             // shows next to the calendar icon
-  image: certIbmImg.url,        // the picture on the card
-  url: certIbmPdf.url,          // what "View Certificate" opens
-}
-```
+- **Add or edit** the title, issuer, completion date and comma-separated topics.
+- **Upload** a PDF certificate (up to 10 MB) and an optional JPG, PNG or WebP card image.
+- **Paste HTTPS links** instead of uploading files.
+- **Reorder** with the up/down buttons or **delete** with confirmation.
+- **Retry GitHub sync** if the live save succeeds but GitHub is temporarily unavailable.
 
-- **Change text** (title, issuer, date, topics): just edit the words. The
-  Issuer / Topic / Year filters update on their own — nothing else to change.
-- **Reorder cards**: move the whole object up or down in the list.
-- **Delete a card**: remove its whole `{ ... },` block.
-- **Empty `image`** (`""`) shows a clean placeholder graphic instead of a photo.
-- **Empty `url`** (`""`) disables the "View Certificate" button.
+The Issuer / Topic / Year filters and AI certificate finder use the same live
+collection, so they update automatically. Empty images show a clean placeholder;
+empty certificate links hide the working link rather than inventing one.
 
-### Adding a certificate with a new picture
-
-The picture has to be stored somewhere the site can load it. Two ways:
-
-1. **Paste a public link** — easiest, no upload needed:
-
-   ```ts
-   {
-     title: "My New Course",
-     topics: ["AI & ML"],
-     issuer: "Some Academy",
-     date: "Dec 2026",
-     image: "https://example.com/my-certificate.jpg",
-     url: "https://example.com/my-certificate.pdf",
-   }
-   ```
-
-2. **Reuse an existing certificate's picture** — copy an `image:` / `url:`
-   line from another card in the same list, then change the words.
-
-The `cert-*.asset.json` files under `src/assets/certificates/` are pointers
-into Lovable's own storage. They are created by an upload, so don't write one
-by hand — the file it points at wouldn't exist. If you want a certificate
-stored the same way as the others, send the PDF in chat and it gets added for
-you.
+The `certifications` array in `src/data/portfolio.ts` remains the initial fallback
+for a fast first paint. The editable database collection replaces it after loading.
+`src/data/certificates.json` is the automatic GitHub copy — do not edit that copy
+by hand because the next owner-editor save replaces it.
 
 ---
 

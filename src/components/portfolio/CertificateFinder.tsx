@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Loader2, ScrollText, SearchX, Sparkles } from "lucide-react";
 
-import { certifications } from "@/data/portfolio";
+import { certificateResourceUrl, type Certificate } from "@/lib/certificates";
 import { searchCertificates } from "@/lib/certificate-finder.functions";
 import {
   FINDER_QUERY_MAX,
@@ -22,7 +22,7 @@ type State =
   | { status: "done"; query: string; summary: string; matches: FinderMatch[] }
   | { status: "error"; message: string };
 
-export function CertificateFinder() {
+export function CertificateFinder({ certificates }: { certificates: Certificate[] }) {
   const search = useServerFn(searchCertificates);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
@@ -163,7 +163,7 @@ export function CertificateFinder() {
                         >
                           <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-glass-border bg-surface sm:size-20">
                             {cert.image ? (
-                              <img src={cert.image} alt="" loading="lazy" className="size-full object-cover" />
+                              <img src={certificateResourceUrl(cert.image)} alt="" loading="lazy" className="size-full object-cover" />
                             ) : (
                               <div className="grid size-full place-items-center text-cyan">
                                 <ScrollText className="size-5" />
@@ -179,7 +179,7 @@ export function CertificateFinder() {
                             )}
                             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.reason}</p>
                             <div className="mt-3">
-                              <LinkButton href={cert.url} size="sm" className="rounded-full px-3">
+                              <LinkButton href={certificateResourceUrl(cert.url)} size="sm" className="rounded-full px-3">
                                 View Certificate <ExternalLink />
                               </LinkButton>
                             </div>
