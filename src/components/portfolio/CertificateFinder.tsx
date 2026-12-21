@@ -151,7 +151,7 @@ export function CertificateFinder({ certificates }: { certificates: Certificate[
                 {state.matches.length > 0 && (
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {state.matches.map((m, i) => {
-                      const cert = certifications[m.index];
+                      const cert = certificates[m.index];
                       if (!cert) return null;
                       return (
                         <motion.li

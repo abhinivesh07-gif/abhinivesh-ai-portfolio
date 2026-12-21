@@ -67,7 +67,7 @@ export function Certifications() {
         />
         <div className="flex items-center justify-between gap-3">
           <span className="text-sm text-muted-foreground" aria-live="polite">
-            Showing {shown.length} of {certifications.length}
+            Showing {shown.length} of {certificates.length}
           </span>
           {active && (
             <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setFilters(NO_FILTERS)}>
