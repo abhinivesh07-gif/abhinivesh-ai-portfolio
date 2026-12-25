@@ -1,21 +1,29 @@
 import { Download, FileText, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, Section, SectionHeading, SpotlightCard } from "./primitives";
-import { profile, resume } from "@/data/portfolio";
+import { OwnerEditButton } from "./OwnerControls";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
+import { certificateResourceUrl } from "@/lib/certificates";
 
 export function Resume() {
+  const { data } = usePortfolioContent();
+  const { profile, resume } = data;
+
   return (
     <Section id="resume">
-      <SectionHeading
-        index="08"
-        eyebrow="Resume"
-        title={
-          <>
-            My <span className="text-gradient">Resume</span>
-          </>
-        }
-        description={resume.intro}
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="08"
+          eyebrow="Resume"
+          title={
+            <>
+              My <span className="text-gradient">Resume</span>
+            </>
+          }
+          description={resume.intro}
+        />
+        <OwnerEditButton tab="profile" label="Edit Resume" />
+      </div>
 
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <Reveal>
@@ -36,7 +44,7 @@ export function Resume() {
             </p>
 
             <Button asChild variant="hero" size="xl" className="group">
-              <a href={resume.pdfUrl} download={resume.fileName}>
+              <a href={certificateResourceUrl(resume.pdfUrl)} download={resume.fileName}>
                 <Download className="transition-transform duration-300 group-hover:translate-y-0.5" />
                 Download My Resume (PDF)
               </a>
@@ -47,14 +55,14 @@ export function Resume() {
         <Reveal delay={0.15}>
           <SpotlightCard className="p-3 sm:p-4">
             <a
-              href={resume.pdfUrl}
+              href={certificateResourceUrl(resume.pdfUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="group/preview relative block overflow-hidden rounded-xl border border-glass-border"
               aria-label="Open resume PDF in a new tab"
             >
               <img
-                src={resume.previewImage}
+                src={certificateResourceUrl(resume.previewImage)}
                 alt={resume.previewAlt}
                 className="w-full transition-transform duration-700 group-hover/preview:scale-[1.02]"
                 loading="lazy"

@@ -5,7 +5,8 @@ import { siPython, siJavascript, siMysql, siOpenjdk, siCplusplus, siPandas } fro
 import { Button } from "@/components/ui/button";
 import { LinkButton } from "./LinkButton";
 import { SocialLinks } from "./SocialLinks";
-import { profile } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
+import { certificateResourceUrl } from "@/lib/certificates";
 import { ParticleScene } from "./ParticleScene";
 
 const codeLines = [
@@ -26,23 +27,21 @@ const floating = [
   { icon: siCplusplus, label: "C++", pos: "right-[22%] -top-[4%]", delay: 2.6 },
 ];
 
-function Portrait() {
+function Portrait({ photo, name }: { photo: string; name: string }) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-      {/* orbit rings */}
       <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-cyan/25" />
       <div className="absolute inset-[9%] animate-spin-reverse rounded-full border border-violet/25">
         <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-cyan shadow-glow" />
       </div>
       <div className="absolute inset-[18%] animate-pulse-glow rounded-full bg-gradient-brand opacity-60 blur-3xl" />
 
-      {/* photo / monogram */}
       <div className="absolute inset-[20%] overflow-hidden rounded-full border border-glass-border bg-surface p-1.5 shadow-glow">
         <div className="relative size-full overflow-hidden rounded-full bg-gradient-brand-soft">
-          {profile.photo ? (
+          {photo ? (
             <img
-              src={profile.photo}
-              alt={profile.name}
+              src={certificateResourceUrl(photo)}
+              alt={name}
               className="size-full object-cover"
               width={400}
               height={400}
@@ -57,7 +56,6 @@ function Portrait() {
         </div>
       </div>
 
-      {/* floating tech chips */}
       {floating.map(({ icon, label, pos, delay }) => (
         <motion.div
           key={label}
@@ -78,7 +76,6 @@ function Portrait() {
         </motion.div>
       ))}
 
-      {/* status card */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -102,7 +99,6 @@ function CodeBackground() {
       <div className="bg-grid mask-radial absolute inset-0" />
       <div className="absolute inset-0 opacity-40 lg:left-1/3"><ParticleScene /></div>
 
-      {/* drifting code fragments */}
       <div className="absolute inset-0 hidden md:block">
         {codeLines.map((line, i) => (
           <span
@@ -115,7 +111,6 @@ function CodeBackground() {
         ))}
       </div>
 
-      {/* neural network lines */}
       <svg className="absolute right-0 top-0 hidden h-full w-1/2 opacity-[0.18] lg:block" viewBox="0 0 400 600" fill="none">
         {[
           [60, 80, 200, 160], [200, 160, 340, 110], [200, 160, 260, 300], [60, 80, 120, 260],
@@ -140,6 +135,9 @@ function CodeBackground() {
 }
 
 export function Hero() {
+  const { data } = usePortfolioContent();
+  const profile = data.profile;
+
   return (
     <section id="home" className="relative flex min-h-[90svh] items-center overflow-hidden pb-20 pt-28 md:pt-32">
       <CodeBackground />
@@ -171,7 +169,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[2.6rem] font-semibold leading-[1.1] text-foreground sm:text-6xl lg:text-[3.7rem]"
+            className="text-[2.25rem] font-semibold leading-[1.1] text-foreground sm:text-6xl lg:text-[3.7rem]"
           >
             {profile.firstName}<br />
             <span className="text-gradient name-hover">{profile.name.slice(profile.firstName.length).trim()}</span>
@@ -214,7 +212,7 @@ export function Hero() {
                 View My Projects <ArrowRight />
               </a>
             </Button>
-            <LinkButton href={profile.resumeUrl} size="xl" download external={false} soonLabel="Soon">
+            <LinkButton href={certificateResourceUrl(profile.resumeUrl)} size="xl" download external={false} soonLabel="Soon">
               <Download /> Download Resume
             </LinkButton>
             <Button asChild variant="glass" size="xl"><a href="#contact"><Send /> Contact Me</a></Button>
@@ -240,7 +238,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="px-6 sm:px-10 lg:px-0"
         >
-          <Portrait />
+          <Portrait photo={profile.photo} name={profile.name} />
         </motion.div>
       </div>
 

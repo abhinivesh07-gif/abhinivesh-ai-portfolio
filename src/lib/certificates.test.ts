@@ -18,16 +18,24 @@ describe("Certificate editor rules", () => {
     expect(certificateInputSchema.safeParse(validCertificate).success).toBe(true);
   });
 
-  it("accepts only safe public HTTPS or managed certificate resources", () => {
+  it("accepts only safe public HTTPS, site asset paths, or managed certificate resources", () => {
     expect(isCertificateResource("https://example.com/certificate.pdf")).toBe(true);
+    expect(isCertificateResource("/certificates/cisco-intro-cybersecurity.pdf")).toBe(true);
+    expect(isCertificateResource("/certificates/cisco-intro-cybersecurity.jpg")).toBe(true);
+    expect(isCertificateResource("/projects/dermascan-ai.png")).toBe(true);
     expect(isCertificateResource("certificate-files/owner/document.pdf")).toBe(true);
     expect(isCertificateResource("javascript:alert(1)")).toBe(false);
+    expect(isCertificateResource("/certificates/../secret.pdf")).toBe(false);
     expect(isCertificateResource("certificate-files/../private.pdf")).toBe(false);
+    expect(isCertificateResource("//evil.com/cert.pdf")).toBe(false);
   });
 
   it("maps only managed uploads through the reference-checked public file route", () => {
     expect(certificateResourceUrl("certificate-files/owner/document.pdf")).toBe(
       "/api/public/certificate-file?path=certificate-files%2Fowner%2Fdocument.pdf",
+    );
+    expect(certificateResourceUrl("/certificates/cisco-intro-cybersecurity.pdf")).toBe(
+      "/certificates/cisco-intro-cybersecurity.pdf",
     );
     expect(certificateResourceUrl("https://example.com/certificate.pdf")).toBe("https://example.com/certificate.pdf");
   });

@@ -1,24 +1,31 @@
 import { GraduationCap, MapPin, School } from "lucide-react";
-import { education } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { IconTile, Reveal, Section, SectionHeading, SpotlightCard } from "./primitives";
+import { OwnerEditButton } from "./OwnerControls";
 
 export function Education() {
+  const { data } = usePortfolioContent();
+  const education = data.education;
+
   return (
     <Section id="education">
-      <SectionHeading
-        index="05"
-        eyebrow="Education"
-        title={
-          <>
-            Where I'm <span className="text-gradient">Learning & Growing</span>
-          </>
-        }
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="05"
+          eyebrow="Education"
+          title={
+            <>
+              Where I'm <span className="text-gradient">Learning & Growing</span>
+            </>
+          }
+        />
+        <OwnerEditButton tab="education" label="Edit Education" />
+      </div>
       <div className="relative grid gap-5 md:grid-cols-2">
         {education.map((ed, i) => {
           const Icon = i === 0 ? GraduationCap : School;
           return (
-            <Reveal key={ed.institution} delay={i * 0.1}>
+            <Reveal key={`${ed.institution}-${i}`} delay={i * 0.1}>
               <SpotlightCard className="h-full p-7 md:p-8">
                 <div className="flex items-center justify-between">
                   <IconTile>

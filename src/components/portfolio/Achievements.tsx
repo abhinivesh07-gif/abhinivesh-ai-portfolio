@@ -1,7 +1,8 @@
 import { Award, Brain, Dumbbell, GraduationCap, Medal, Trophy, Volleyball } from "lucide-react";
-import { achievements } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { Reveal, Section, SectionHeading, SpotlightCard } from "./primitives";
 import { AchievementCounters } from "./AchievementCounters";
+import { OwnerEditButton } from "./OwnerControls";
 
 const icons = {
   karate: Dumbbell,
@@ -13,24 +14,30 @@ const icons = {
 } as const;
 
 export function Achievements() {
+  const { data } = usePortfolioContent();
+  const achievements = data.achievements;
+
   return (
     <Section id="achievements">
-      <SectionHeading
-        index="06"
-        eyebrow="Achievements"
-        title={
-          <>
-            Discipline, Drive & <span className="text-gradient">Wins</span>
-          </>
-        }
-        description="Milestones from the dojo, the court and the classroom — the habits behind how I approach every challenge."
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="06"
+          eyebrow="Achievements"
+          title={
+            <>
+              Discipline, Drive & <span className="text-gradient">Wins</span>
+            </>
+          }
+          description="Milestones from the dojo, the court and the classroom — the habits behind how I approach every challenge."
+        />
+        <OwnerEditButton tab="achievements" label="Edit Achievements" />
+      </div>
       <AchievementCounters />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {achievements.map((a, i) => {
           const Icon = icons[a.icon];
           return (
-            <Reveal key={a.title} delay={(i % 3) * 0.08}>
+            <Reveal key={`${a.title}-${i}`} delay={(i % 3) * 0.08}>
               <SpotlightCard className="h-full p-7">
                 <div className="flex items-start justify-between">
                   <div className="relative">

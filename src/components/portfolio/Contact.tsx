@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
-import { profile, socials } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { Reveal, Section, SectionHeading } from "./primitives";
 import { cn } from "@/lib/utils";
 
@@ -81,6 +81,8 @@ function ContactRow({
 }
 
 export function Contact() {
+  const { data } = usePortfolioContent();
+  const { profile, socials } = data;
   const [sent, setSent] = useState(false);
   const {
     register,

@@ -1,21 +1,28 @@
 import { GraduationCap, Lightbulb, MapPin, Puzzle, RefreshCcw } from "lucide-react";
-import { about, profile } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { IconTile, Reveal, Section, SectionHeading, SpotlightCard } from "./primitives";
+import { OwnerEditButton } from "./OwnerControls";
 
 const highlightIcons = { learner: RefreshCcw, innovation: Lightbulb, solver: Puzzle } as const;
 
 export function About() {
+  const { data } = usePortfolioContent();
+  const { about, profile } = data;
+
   return (
     <Section id="about">
-      <SectionHeading
-        index="01"
-        eyebrow="About"
-        title={
-          <>
-            A Little <span className="text-gradient">About Me</span>
-          </>
-        }
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="01"
+          eyebrow="About"
+          title={
+            <>
+              A Little <span className="text-gradient">About Me</span>
+            </>
+          }
+        />
+        <OwnerEditButton tab="profile" label="Edit About" />
+      </div>
 
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -71,7 +78,7 @@ export function About() {
         {about.highlights.map((h, i) => {
           const Icon = highlightIcons[h.icon];
           return (
-            <Reveal key={h.title} delay={i * 0.1}>
+            <Reveal key={`${h.title}-${i}`} delay={i * 0.1}>
               <SpotlightCard className="h-full p-7">
                 <IconTile>
                   <Icon />

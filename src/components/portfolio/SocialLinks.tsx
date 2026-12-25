@@ -1,19 +1,19 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-import { socials } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { cn } from "@/lib/utils";
 
-export function socialList() {
-  return [
+export function SocialLinks({ className }: { className?: string }) {
+  const { data } = usePortfolioContent();
+  const socials = data.socials;
+  const items = [
     { label: "GitHub", href: socials.github, icon: Github },
     { label: "LinkedIn", href: socials.linkedin, icon: Linkedin },
     { label: "Email", href: socials.email ? `mailto:${socials.email}` : "", icon: Mail },
   ];
-}
 
-export function SocialLinks({ className }: { className?: string }) {
   return (
     <ul className={cn("flex items-center gap-2", className)}>
-      {socialList().map(({ label, href, icon: Icon }) => (
+      {items.map(({ label, href, icon: Icon }) => (
         <li key={label}>
           {href ? (
             <a

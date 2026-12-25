@@ -1,23 +1,30 @@
 import { CalendarDays, Flag, Globe, Lightbulb, Puzzle, Rocket, Trophy, Users } from "lucide-react";
-import { experience } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { Reveal, Section, SectionHeading } from "./primitives";
+import { OwnerEditButton } from "./OwnerControls";
 import { cn } from "@/lib/utils";
 
 const icons = { rocket: Rocket, lightbulb: Lightbulb, flag: Flag, globe: Globe, users: Users, puzzle: Puzzle } as const;
 
 export function Experience() {
+  const { data } = usePortfolioContent();
+  const experience = data.experience;
+
   return (
     <Section id="experience">
-      <SectionHeading
-        index="04"
-        eyebrow="Hackathons & Experience"
-        title={
-          <>
-            Innovation <span className="text-gradient">Beyond Classrooms</span>
-          </>
-        }
-        description="Hackathons, ideathons and team builds where I learn by doing — fast, collaboratively, and with real problems."
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="04"
+          eyebrow="Hackathons & Experience"
+          title={
+            <>
+              Innovation <span className="text-gradient">Beyond Classrooms</span>
+            </>
+          }
+          description="Hackathons, ideathons and team builds where I learn by doing — fast, collaboratively, and with real problems."
+        />
+        <OwnerEditButton tab="experience" label="Edit Experience" />
+      </div>
 
       <div className="relative">
         {/* timeline spine */}
@@ -31,7 +38,7 @@ export function Experience() {
             const Icon = icons[e.icon];
             const right = i % 2 === 1;
             return (
-              <li key={e.title} className="relative md:grid md:grid-cols-2 md:gap-14">
+              <li key={`${e.title}-${i}`} className="relative md:grid md:grid-cols-2 md:gap-14">
                 <span
                   aria-hidden
                   className="absolute left-5 top-6 z-10 grid size-10 -translate-x-1/2 place-items-center rounded-full border border-glass-border bg-background text-cyan shadow-glow md:left-1/2"

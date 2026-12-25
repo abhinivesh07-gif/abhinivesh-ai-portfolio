@@ -1,44 +1,29 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 
-import { certifications } from "@/data/portfolio";
-import { supabase } from "@/integrations/supabase/client";
 import type { Certificate } from "@/lib/certificates";
+import { usePortfolioContent } from "./use-portfolio-content";
 
 export const CERTIFICATES_QUERY_KEY = ["certificates"] as const;
 
-const fallbackCertificates: Certificate[] = certifications.map((certificate, index) => ({
-  ...certificate,
-  id: `local-${index}`,
-  position: index * 10,
-}));
-
-export async function fetchCertificates(): Promise<Certificate[]> {
-  const { data, error } = await supabase
-    .from("certificates")
-    .select("id, title, issuer, topics, date, image_url, url, position")
-    .order("position", { ascending: true })
-    .order("created_at", { ascending: true })
-    .limit(500);
-
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((row) => ({
-    id: row.id,
-    title: row.title,
-    issuer: row.issuer,
-    topics: row.topics,
-    date: row.date,
-    image: row.image_url,
-    url: row.url,
-    position: row.position,
-  }));
-}
-
-/** Static content prevents an empty first paint; the editable collection replaces it after loading. */
+/**
+ * Derives the live certificate list from the unified portfolio content store
+ * so all 21+ certificates and owner edits appear consistently everywhere.
+ */
 export function useCertificates() {
-  return useQuery({
-    queryKey: CERTIFICATES_QUERY_KEY,
-    queryFn: fetchCertificates,
-    initialData: fallbackCertificates,
-    staleTime: 15_000,
-  });
+  const query = usePortfolioContent();
+  const data = useMemo<Certificate[]>(
+    () =>
+      query.data.certifications.map((cert, index) => ({
+        id: cert.id,
+        title: cert.title,
+        issuer: cert.issuer,
+        topics: cert.topics,
+        date: cert.date,
+        image: cert.image,
+        url: cert.url,
+        position: typeof cert.position === "number" ? cert.position : index * 10,
+      })),
+    [query.data.certifications],
+  );
+  return { ...query, data };
 }

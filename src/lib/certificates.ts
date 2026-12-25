@@ -16,10 +16,13 @@ export type Certificate = {
 
 export function isCertificateResource(value: string): boolean {
   if (!value) return true;
-  if (value.startsWith("/__l5e/")) return true;
+  if (value.includes("..") || value.includes("\\")) return false;
+  if (value.startsWith("/__l5e/") || value.startsWith("/certificates/") || value.startsWith("/projects/")) {
+    return !value.includes("//");
+  }
   if (value.startsWith(STORAGE_PREFIX)) {
     const path = value.slice(STORAGE_PREFIX.length);
-    return Boolean(path) && !path.includes("..") && !path.includes("//") && !path.startsWith("/");
+    return Boolean(path) && !path.includes("//") && !path.startsWith("/");
   }
   try {
     return new URL(value).protocol === "https:";
@@ -33,10 +36,10 @@ const resource = (label: string) =>
     .string()
     .trim()
     .max(2048, `${label} is too long.`)
-    .refine(isCertificateResource, `Use an HTTPS link or an uploaded ${label.toLowerCase()}.`);
+    .refine(isCertificateResource, `Use an HTTPS link, a site asset path, or an uploaded ${label.toLowerCase()}.`);
 
 export const certificateInputSchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.string().trim().min(1).max(120).optional(),
   title: z.string().trim().min(2, "Enter the certificate title.").max(200, "Keep the title under 200 characters."),
   issuer: z.string().trim().max(160, "Keep the issuer under 160 characters."),
   topics: z

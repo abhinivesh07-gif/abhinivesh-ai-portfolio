@@ -1,0 +1,438 @@
+{
+  "profile": {
+    "name": "Abhinivesh Purushothaman",
+    "firstName": "Abhinivesh",
+    "initials": "AP",
+    "role": "CSE (AI & ML) Student | Aspiring AI/ML Engineer | Python Developer",
+    "heroRoles": [
+      "AI/ML Enthusiast",
+      "Developer",
+      "Problem Solver"
+    ],
+    "college": "KPR Institute of Engineering and Technology",
+    "collegeCity": "Coimbatore, Tamil Nadu",
+    "location": "Tiruppur, Tamil Nadu, India",
+    "tagline": "Building Intelligent Solutions. Turning Ideas Into Impact.",
+    "headline": "Turning Curiosity Into Code & Ideas Into Innovation.",
+    "introTagline": "Turning Curiosity Into Innovation.",
+    "introRoles": "AI & ML Enthusiast | Developer | Tech Innovator",
+    "heroDescription": "Exploring Artificial Intelligence, Machine Learning, and Software Development to create meaningful digital experiences.",
+    "intro": "I'm a passionate Computer Science student specializing in Artificial Intelligence and Machine Learning. I enjoy exploring emerging technologies, developing innovative solutions, participating in hackathons, and continuously improving my technical skills. My goal is to build impactful technology that solves real-world problems.",
+    "photo": "",
+    "resumeUrl": "/__l5e/assets-v1/44dad2ae-2429-41c9-9781-f0f3c7a2454d/Abhinivesh_Purushothaman_Resume.pdf"
+  },
+  "resume": {
+    "intro": "Explore my academic background, technical skills, certifications, projects and achievements.",
+    "pdfUrl": "/__l5e/assets-v1/44dad2ae-2429-41c9-9781-f0f3c7a2454d/Abhinivesh_Purushothaman_Resume.pdf",
+    "previewImage": "/__l5e/assets-v1/5a70b3e5-2556-4976-96f7-c036ce1ac77f/resume-preview.jpg",
+    "previewAlt": "Preview of Abhinivesh Purushothaman's resume",
+    "fileName": "Abhinivesh_Purushothaman_Resume.pdf"
+  },
+  "socials": {
+    "email": "abhinivesh437@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abhinivesh-purushothaman-260b8b385/",
+    "github": "https://github.com/abhinivesh07-gif"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. I have a strong interest in programming, emerging technologies, and innovation. I enjoy learning new concepts, experimenting with ideas, and transforming them into practical solutions.",
+      "I actively participate in hackathons, ideathons, technical competitions, and learning programs to improve my technical and problem-solving abilities.",
+      "I believe in continuous learning, creativity, and building technology that makes a difference."
+    ],
+    "highlights": [
+      {
+        "icon": "learner",
+        "title": "Continuous Learner",
+        "text": "Always picking up new concepts, tools and ideas — and putting them into practice."
+      },
+      {
+        "icon": "innovation",
+        "title": "Innovation Enthusiast",
+        "text": "Drawn to hackathons and ideathons where bold ideas become working prototypes."
+      },
+      {
+        "icon": "solver",
+        "title": "Problem Solver",
+        "text": "Breaking complex problems into clear, logical steps and practical solutions."
+      }
+    ]
+  },
+  "skillGroups": [
+    {
+      "title": "Programming Languages",
+      "icon": "code",
+      "blurb": "The foundation I build everything on.",
+      "skills": [
+        { "name": "Python", "icon": "python" },
+        { "name": "C", "icon": "c" },
+        { "name": "C++", "icon": "cpp" },
+        { "name": "Java", "icon": "java" }
+      ]
+    },
+    {
+      "title": "Emerging Technologies",
+      "icon": "sparkles",
+      "blurb": "Where my curiosity is pointed.",
+      "skills": [
+        { "name": "Artificial Intelligence", "icon": "ai" },
+        { "name": "Machine Learning", "icon": "ml" },
+        { "name": "Data Science", "icon": "datascience" }
+      ]
+    },
+    {
+      "title": "Web Technologies",
+      "icon": "globe",
+      "blurb": "Shaping ideas into interfaces.",
+      "skills": [
+        { "name": "HTML", "icon": "html" },
+        { "name": "CSS", "icon": "css" },
+        { "name": "JavaScript", "icon": "javascript" }
+      ]
+    },
+    {
+      "title": "Data & Database",
+      "icon": "database",
+      "blurb": "Storing, querying and analysing data.",
+      "skills": [
+        { "name": "MySQL", "icon": "mysql" },
+        { "name": "Pandas", "icon": "pandas" }
+      ]
+    },
+    {
+      "title": "Core Concepts",
+      "icon": "layers",
+      "blurb": "How I think about software.",
+      "skills": [
+        { "name": "Object-Oriented Programming", "icon": "oop" },
+        { "name": "Problem Solving", "icon": "problem" },
+        { "name": "Logical Thinking", "icon": "logic" },
+        { "name": "Database Fundamentals", "icon": "database" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "dermascan-ai",
+      "title": "DermaScan AI",
+      "category": "Healthcare AI",
+      "subtitle": "Online AI Skin Screening, Zero-Retention Body Map & 14-Language Voice Dermatology Assistant",
+      "description": "TRL-5 validated AI skin screening platform combining a 72-class dual-mode EfficientNet-B0 vision engine (65 clinical + 7 HAM10000 classes with 3-view TTA & Grad-CAM), Gemini 3.x vision verification, a 100-condition clinical encyclopedia, zero-retention volatile-memory photo privacy, interactive body-map tracking, doctor-ready SBAR PDF reports, and a 14-language voice assistant (DermaScan Chitti).",
+      "tech": [
+        "React",
+        "PyTorch",
+        "FastAPI",
+        "Gemini AI",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Docker",
+        "Flutter"
+      ],
+      "image": "/projects/dermascan-ai.png",
+      "imageAlt": "DermaScan AI desktop interface showing 3-step skin pattern analysis, 100 clinical guides, and 14 Indian languages",
+      "github": "https://github.com/abhinivesh07-gif/DERMASCAN-",
+      "demo": "https://dermascan-ai-production-acc80431.up.railway.app",
+      "githubLabel": "View on GitHub",
+      "demoLabel": "Open Live App",
+      "apk": ""
+    },
+    {
+      "id": "smart-study-planner",
+      "title": "Smart Study Planner",
+      "category": "Productivity",
+      "subtitle": "Plan smarter. Study better.",
+      "description": "A smart planning solution designed to help students organize academic tasks, manage schedules, and improve productivity.",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "/projects/smart-study-planner.webp",
+      "imageAlt": "Glass calendar with task cards, a checklist and a clock",
+      "github": "https://github.com/abhinivesh07-gif/smart_study_planner",
+      "demo": "https://precious-choux-40b208.netlify.app",
+      "githubLabel": "View on GitHub",
+      "demoLabel": "Live Demo",
+      "apk": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Hackathon Participation",
+      "kind": "Hackathons",
+      "icon": "rocket",
+      "description": "Building prototypes under time pressure with a team — from problem statement to working demo.",
+      "date": "",
+      "result": ""
+    },
+    {
+      "title": "International Hackathon 5.0",
+      "kind": "Hackathon",
+      "icon": "globe",
+      "description": "Took part in International Hackathon 5.0, collaborating on an idea and presenting a solution.",
+      "date": "",
+      "result": ""
+    },
+    {
+      "title": "Smart India Hackathon (SIH)",
+      "kind": "National Innovation",
+      "icon": "flag",
+      "description": "Engaging with Smart India Hackathon problem statements focused on real national challenges.",
+      "date": "",
+      "result": ""
+    },
+    {
+      "title": "Collaborative Team Projects",
+      "kind": "Teamwork",
+      "icon": "users",
+      "description": "Working with peers on team projects and hackathon builds, sharing roles and ideas.",
+      "date": "",
+      "result": ""
+    },
+    {
+      "title": "Innovation & Problem-Solving",
+      "kind": "Continuous",
+      "icon": "puzzle",
+      "description": "Technical competitions, learning programs and challenges that sharpen logical thinking.",
+      "date": "",
+      "result": ""
+    }
+  ],
+  "achievements": [
+    { "title": "Brown Belt – 1st Dan in Karate", "category": "Martial Arts", "icon": "karate" },
+    { "title": "Zonal-Level Throwball Winner", "category": "Sports", "icon": "trophy" },
+    { "title": "District-Level Throwball Runner-Up", "category": "Sports", "icon": "medal" },
+    { "title": "District-Level Throwball Player", "category": "Sports", "icon": "throwball" },
+    { "title": "Academic Excellence – School First in Grade 10", "category": "Academics", "icon": "academic" },
+    { "title": "District-Level Quiz Winner", "category": "Quiz", "icon": "quiz" }
+  ],
+  "education": [
+    {
+      "status": "Current",
+      "degree": "Bachelor of Engineering – Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+      "institution": "KPR Institute of Engineering and Technology",
+      "place": "Coimbatore, Tamil Nadu",
+      "period": "",
+      "note": "Currently pursuing"
+    },
+    {
+      "status": "Previous",
+      "degree": "Higher Secondary & Secondary Education",
+      "institution": "Saradha Vidhyalaya Matric Higher Secondary School",
+      "place": "Tiruppur, Tamil Nadu",
+      "period": "",
+      "note": "School First in Grade 10"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cisco-intro-cybersecurity",
+      "title": "Introduction to Cybersecurity",
+      "issuer": "Cisco Networking Academy",
+      "topics": ["Cybersecurity"],
+      "date": "Dec 2026",
+      "image": "/certificates/cisco-intro-cybersecurity.jpg",
+      "url": "/certificates/cisco-intro-cybersecurity.pdf",
+      "position": 0
+    },
+    {
+      "id": "google-ads-video-2026",
+      "title": "Google Ads Video Certification (2026)",
+      "issuer": "Google",
+      "topics": ["Digital Marketing"],
+      "date": "Dec 2026",
+      "image": "/certificates/google-ads-video-2026.jpg",
+      "url": "/certificates/google-ads-video-2026.pdf",
+      "position": 10
+    },
+    {
+      "id": "codeemy-campus-ambassador",
+      "title": "CodeEmy Campus Ambassador – Certificate of Recognition",
+      "issuer": "Anapty CodeEmy Technologies Pvt. Ltd",
+      "topics": ["Leadership & Outreach"],
+      "date": "Dec 2026",
+      "image": "/certificates/codeemy-campus-ambassador.jpg",
+      "url": "/certificates/codeemy-campus-ambassador.pdf",
+      "position": 20
+    },
+    {
+      "id": "fusion-2026-hardware-hackathon",
+      "title": "FUSION 2026 – 24-Hours Hardware Hackathon",
+      "issuer": "KPR Institute of Engineering and Technology",
+      "topics": ["Hackathons", "Engineering"],
+      "date": "Dec 2026",
+      "image": "/certificates/fusion-2026-hardware-hackathon.jpg",
+      "url": "/certificates/fusion-2026-hardware-hackathon.pdf",
+      "position": 30
+    },
+    {
+      "id": "ec-council-aie-workshop",
+      "title": "AI|E Workshop – Webinar Participation",
+      "issuer": "EC-Council",
+      "topics": ["AI & ML", "Cybersecurity"],
+      "date": "Nov 2026",
+      "image": "/certificates/ec-council-aie-workshop.jpg",
+      "url": "/certificates/ec-council-aie-workshop.pdf",
+      "position": 40
+    },
+    {
+      "id": "aws-cloud-practitioner-essentials",
+      "title": "AWS Cloud Practitioner Essentials",
+      "issuer": "AWS Training & Certification",
+      "topics": ["Cloud Computing"],
+      "date": "Nov 2026",
+      "image": "/certificates/aws-cloud-practitioner-essentials.jpg",
+      "url": "/certificates/aws-cloud-practitioner-essentials.pdf",
+      "position": 50
+    },
+    {
+      "id": "hackerrank-code-sprint-2026",
+      "title": "Code Sprint – Freshers Edition 2026",
+      "issuer": "HackerRank Campus Crew, KPRIET",
+      "topics": ["Programming & Tools", "Competitions"],
+      "date": "Nov 2026",
+      "image": "/certificates/hackerrank-code-sprint-2026.jpg",
+      "url": "/certificates/hackerrank-code-sprint-2026.pdf",
+      "position": 60
+    },
+    {
+      "id": "ansys-structural-dynamics",
+      "title": "Ansys Course Completion – Structural Dynamics",
+      "issuer": "Ansys",
+      "topics": ["Engineering"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/ed690d31-0f5b-492a-bfd2-d69aabd3fbad/cert-ansys-structural-dynamics.jpg",
+      "url": "/__l5e/assets-v1/9b60cf94-f1e8-417a-a54f-90ffd95a6a99/cert-ansys-structural-dynamics.pdf",
+      "position": 70
+    },
+    {
+      "id": "international-hackathon-5",
+      "title": "International Hackathon 5.0 – Round 1 Participation",
+      "issuer": "KIT – KalaignarKarunanidhi Institute of Technology",
+      "topics": ["Hackathons"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/43b38494-7107-4501-b69e-efdf90e6309a/cert-international-hackathon-5.jpg",
+      "url": "/__l5e/assets-v1/02b4ae7e-771b-4f86-93a6-ba97e28f4986/cert-international-hackathon-5.pdf",
+      "position": 80
+    },
+    {
+      "id": "adaption-ai-workshop",
+      "title": "From Problem Statement to AI Solution – Build with Adaption (Pre-Hackathon Workshop)",
+      "issuer": "ECLearnix EdTech LLC",
+      "topics": ["AI & ML", "Hackathons"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/2ad9dac4-16d5-4818-af63-840f7345a9bd/cert-adaption-ai-workshop.jpg",
+      "url": "/__l5e/assets-v1/669e1e4e-9e08-437d-a483-3e26e0cae5c3/cert-adaption-ai-workshop.pdf",
+      "position": 90
+    },
+    {
+      "id": "ibm-ai-fundamentals",
+      "title": "AI Fundamentals: Foundations for Understanding AI",
+      "issuer": "IBM SkillsBuild",
+      "topics": ["AI & ML"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/721a6b61-a910-4c1c-9745-47386e5920dc/cert-ibm-ai-fundamentals.jpg",
+      "url": "/__l5e/assets-v1/04bbd095-6fbb-417d-b59a-5d97a96934fa/cert-ibm-ai-fundamentals.pdf",
+      "position": 100
+    },
+    {
+      "id": "matlab-onramp",
+      "title": "MATLAB Onramp",
+      "issuer": "MathWorks",
+      "topics": ["Programming & Tools"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/e0062fa9-152f-44c4-8120-73864aceca66/cert-matlab-onramp.jpg",
+      "url": "/__l5e/assets-v1/c19de05f-cce7-4ba4-8c4a-d85aa0bd7694/cert-matlab-onramp.pdf",
+      "position": 110
+    },
+    {
+      "id": "gemini-certified-student",
+      "title": "Gemini Certified Student",
+      "issuer": "Google for Education",
+      "topics": ["AI & ML"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/2537b137-7f0a-42ce-9794-5a441e4dd842/cert-gemini-certified-student.jpg",
+      "url": "/__l5e/assets-v1/cee706cd-72dd-4123-9552-8b619ba223e9/cert-gemini-certified-student.pdf",
+      "position": 120
+    },
+    {
+      "id": "hands-only-cpr",
+      "title": "Hands-Only CPR Participation Certificate",
+      "issuer": "American Heart Association",
+      "topics": ["Health & Safety"],
+      "date": "Oct 2026",
+      "image": "/__l5e/assets-v1/255cd69d-d76f-4369-834f-865c6c667d38/cert-hands-only-cpr.jpg",
+      "url": "/__l5e/assets-v1/0caa7e90-5663-4a0a-a7a8-537778f25965/cert-hands-only-cpr.pdf",
+      "position": 130
+    },
+    {
+      "id": "sih-internal-hackathon",
+      "title": "Smart India Hackathon 2026 – Internal Hackathon Participation",
+      "issuer": "KPR Institute of Engineering and Technology",
+      "topics": ["Hackathons"],
+      "date": "Sep 2026",
+      "image": "/__l5e/assets-v1/967dec35-a7e6-4125-a91b-3057cdcbe3c2/cert-sih-internal-hackathon.jpg",
+      "url": "/__l5e/assets-v1/cad3d9ac-1ce0-41f0-ba20-5f18b907937f/cert-sih-internal-hackathon.pdf",
+      "position": 140
+    },
+    {
+      "id": "educare-taiwan-webinar",
+      "title": "Integrated Circuits & Biomedical Innovations – Webinar Participation",
+      "issuer": "EduCare Taiwan",
+      "topics": ["Engineering"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/d61865aa-7712-4eaa-8c3b-ae836fead909/cert-educare-taiwan-webinar.jpg",
+      "url": "/__l5e/assets-v1/bd688fa0-957a-45c7-943e-3a82a976fbd8/cert-educare-taiwan-webinar.pdf",
+      "position": 150
+    },
+    {
+      "id": "dr-kalam-young-achiever",
+      "title": "Dr. Kalam Young Achiever Award 2026",
+      "issuer": "World Youth Federation",
+      "topics": ["Awards"],
+      "date": "Sep 2026",
+      "image": "/__l5e/assets-v1/034e4276-1993-4bd1-aaa3-1a8e5cf50edb/cert-dr-kalam-young-achiever.jpg",
+      "url": "/__l5e/assets-v1/98bfba8d-38f0-497e-8732-d0d03d007100/cert-dr-kalam-young-achiever.pdf",
+      "position": 160
+    },
+    {
+      "id": "smart-move-hackathon",
+      "title": "Smart Move Hackathon – Participation",
+      "issuer": "KIT – KalaignarKarunanidhi Institute of Technology",
+      "topics": ["Hackathons"],
+      "date": "Sep 2026",
+      "image": "/__l5e/assets-v1/1ca0adfd-6939-4cfd-9446-e75d0ef3853b/cert-smart-move-hackathon.jpg",
+      "url": "/__l5e/assets-v1/1ca0adfd-6939-4cfd-9446-e75d0ef3853b/cert-smart-move-hackathon.jpg",
+      "position": 170
+    },
+    {
+      "id": "project-expo-kpriet",
+      "title": "Project Expo – Coconut Shell Toy & DIY Waste Bulb",
+      "issuer": "KPR Institute of Engineering and Technology",
+      "topics": ["Projects & Expos"],
+      "date": "Sep 2026",
+      "image": "/__l5e/assets-v1/4c9791e0-0a4c-4bfa-8260-b67c43ae89ba/cert-project-expo-kpriet.jpg",
+      "url": "/__l5e/assets-v1/3e33659e-1a1a-4be1-8f00-9e7ea6d57129/cert-project-expo-kpriet.pdf",
+      "position": 180
+    },
+    {
+      "id": "ec-council-hack-ai-agent",
+      "title": "Hack an AI Agent Live (When AI Trusts AI) – Webinar",
+      "issuer": "EC-Council",
+      "topics": ["AI & ML"],
+      "date": "Sep 2026",
+      "image": "/__l5e/assets-v1/a73fe8b8-4485-44c0-ba52-ec9c8af93f85/cert-ai-agent-webinar.jpg",
+      "url": "/__l5e/assets-v1/99d33702-da27-4b9c-9ade-8c7499db6cbd/cert-ai-agent-webinar.pdf",
+      "position": 190
+    },
+    {
+      "id": "ansys-3d-conduction",
+      "title": "Ansys Course Completion – 3D Conduction",
+      "issuer": "Ansys",
+      "topics": ["Engineering"],
+      "date": "Nov 2026",
+      "image": "/__l5e/assets-v1/15884ddf-5908-48bf-aeeb-41089e491679/cert-ansys-3d-conduction.jpg",
+      "url": "/__l5e/assets-v1/7de85062-278b-4a37-9e9c-5e8bb9a9f86e/cert-ansys-3d-conduction.pdf",
+      "position": 200
+    }
+  ]
+}

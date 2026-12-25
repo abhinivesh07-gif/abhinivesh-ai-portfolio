@@ -1,33 +1,40 @@
 import { Code2, Database, Globe, Layers, Sparkles } from "lucide-react";
-import { skillGroups } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { IconTile, Reveal, Section, SectionHeading, SpotlightCard } from "./primitives";
 import { TechIcon } from "./TechIcon";
+import { OwnerEditButton } from "./OwnerControls";
 import { cn } from "@/lib/utils";
 
 const groupIcons = { code: Code2, globe: Globe, database: Database, layers: Layers, sparkles: Sparkles } as const;
 
-// Bento layout spans for the five groups (desktop)
+// Bento layout spans for the first five groups (desktop)
 const spans = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
 
 export function Skills() {
+  const { data } = usePortfolioContent();
+  const skillGroups = data.skillGroups;
+
   return (
     <Section id="skills">
-      <SectionHeading
-        index="02"
-        eyebrow="Skills"
-        title={
-          <>
-            The <span className="text-gradient">Toolkit</span> I Build With
-          </>
-        }
-        description="Languages, tools and concepts I use and keep sharpening — from writing clean code to exploring intelligent systems."
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="02"
+          eyebrow="Skills"
+          title={
+            <>
+              The <span className="text-gradient">Toolkit</span> I Build With
+            </>
+          }
+          description="Languages, tools and concepts I use and keep sharpening — from writing clean code to exploring intelligent systems."
+        />
+        <OwnerEditButton tab="skills" label="Edit Skills" />
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {skillGroups.map((g, i) => {
           const Icon = groupIcons[g.icon];
           return (
-            <Reveal key={g.title} delay={(i % 3) * 0.08} className={cn(spans[i], i === 4 && "sm:col-span-2 lg:col-span-2")}>
+            <Reveal key={`${g.title}-${i}`} delay={(i % 3) * 0.08} className={cn(spans[i] ?? "lg:col-span-2", i === 4 && skillGroups.length === 5 && "sm:col-span-2 lg:col-span-2")}>
               <SpotlightCard className="h-full p-6 md:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <IconTile>

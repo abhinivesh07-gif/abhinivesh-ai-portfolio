@@ -1,6 +1,6 @@
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { achievements } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 
 function Counter({ value, label }: { value: number; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,6 +21,8 @@ function Counter({ value, label }: { value: number; label: string }) {
 }
 
 export function AchievementCounters() {
+  const { data } = usePortfolioContent();
+  const achievements = data.achievements;
   return (
     <div className="mb-10 grid grid-cols-2 gap-x-6 border-y border-border sm:grid-cols-3">
       <Counter value={achievements.length} label="Achievements" />

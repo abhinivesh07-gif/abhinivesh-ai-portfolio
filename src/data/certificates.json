@@ -1,5 +1,78 @@
 [
   {
+    "title": "Introduction to Cybersecurity",
+    "issuer": "Cisco Networking Academy",
+    "topics": [
+      "Cybersecurity"
+    ],
+    "date": "Dec 2026",
+    "image": "/certificates/cisco-intro-cybersecurity.jpg",
+    "url": "/certificates/cisco-intro-cybersecurity.pdf"
+  },
+  {
+    "title": "Google Ads Video Certification (2026)",
+    "issuer": "Google",
+    "topics": [
+      "Digital Marketing"
+    ],
+    "date": "Dec 2026",
+    "image": "/certificates/google-ads-video-2026.jpg",
+    "url": "/certificates/google-ads-video-2026.pdf"
+  },
+  {
+    "title": "CodeEmy Campus Ambassador – Certificate of Recognition",
+    "issuer": "Anapty CodeEmy Technologies Pvt. Ltd",
+    "topics": [
+      "Leadership & Outreach"
+    ],
+    "date": "Dec 2026",
+    "image": "/certificates/codeemy-campus-ambassador.jpg",
+    "url": "/certificates/codeemy-campus-ambassador.pdf"
+  },
+  {
+    "title": "FUSION 2026 – 24-Hours Hardware Hackathon",
+    "issuer": "KPR Institute of Engineering and Technology",
+    "topics": [
+      "Hackathons",
+      "Engineering"
+    ],
+    "date": "Dec 2026",
+    "image": "/certificates/fusion-2026-hardware-hackathon.jpg",
+    "url": "/certificates/fusion-2026-hardware-hackathon.pdf"
+  },
+  {
+    "title": "AI|E Workshop – Webinar Participation",
+    "issuer": "EC-Council",
+    "topics": [
+      "AI & ML",
+      "Cybersecurity"
+    ],
+    "date": "Nov 2026",
+    "image": "/certificates/ec-council-aie-workshop.jpg",
+    "url": "/certificates/ec-council-aie-workshop.pdf"
+  },
+  {
+    "title": "AWS Cloud Practitioner Essentials",
+    "issuer": "AWS Training & Certification",
+    "topics": [
+      "Cloud Computing"
+    ],
+    "date": "Nov 2026",
+    "image": "/certificates/aws-cloud-practitioner-essentials.jpg",
+    "url": "/certificates/aws-cloud-practitioner-essentials.pdf"
+  },
+  {
+    "title": "Code Sprint – Freshers Edition 2026",
+    "issuer": "HackerRank Campus Crew, KPRIET",
+    "topics": [
+      "Programming & Tools",
+      "Competitions"
+    ],
+    "date": "Nov 2026",
+    "image": "/certificates/hackerrank-code-sprint-2026.jpg",
+    "url": "/certificates/hackerrank-code-sprint-2026.pdf"
+  },
+  {
     "title": "Ansys Course Completion – Structural Dynamics",
     "issuer": "Ansys",
     "topics": [
@@ -122,7 +195,7 @@
   },
   {
     "title": "Hack an AI Agent Live (When AI Trusts AI) – Webinar",
-    "issuer": "",
+    "issuer": "EC-Council",
     "topics": [
       "AI & ML"
     ],

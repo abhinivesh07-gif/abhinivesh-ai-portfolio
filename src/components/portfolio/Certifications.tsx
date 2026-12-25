@@ -1,12 +1,12 @@
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { BadgeCheck, CalendarDays, Building2, ExternalLink, ScrollText, Settings, SlidersHorizontal, X } from "lucide-react";
+import { BadgeCheck, CalendarDays, Building2, ExternalLink, ScrollText, SlidersHorizontal, X } from "lucide-react";
 import { useCertificates } from "@/hooks/use-certificates";
 import { certificateResourceUrl } from "@/lib/certificates";
 import { Reveal, Section, SectionHeading } from "./primitives";
 import { LinkButton } from "./LinkButton";
 import { CertificateFinder } from "./CertificateFinder";
+import { OwnerEditButton } from "./OwnerControls";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -27,16 +27,19 @@ export function Certifications() {
 
   return (
     <Section id="certifications">
-      <SectionHeading
-        index="07"
-        eyebrow="Certifications"
-        title={
-          <>
-            Certificates & <span className="text-gradient">Learning</span>
-          </>
-        }
-        description="Courses and programs I've completed beyond the curriculum."
-      />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <SectionHeading
+          index="07"
+          eyebrow="Certifications"
+          title={
+            <>
+              Certificates & <span className="text-gradient">Learning</span>
+            </>
+          }
+          description="Courses and programs I've completed beyond the curriculum."
+        />
+        <OwnerEditButton tab="certificates" label="Edit Certificates" />
+      </div>
       <Reveal>
         <CertificateFinder certificates={certificates} />
       </Reveal>
@@ -44,9 +47,9 @@ export function Certifications() {
         <span className="flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-muted-foreground">
           <SlidersHorizontal className="size-4 text-cyan" /> FILTER
         </span>
-        <Button asChild variant="ghost" size="sm" className="rounded-full text-cyan sm:ml-auto">
-          <Link to="/admin/certificates"><Settings /> Manage certificates</Link>
-        </Button>
+        <div className="sm:ml-auto">
+          <OwnerEditButton tab="certificates" label="Manage certificates" />
+        </div>
         <FilterSelect
           label="Issuer"
           value={filters.issuer}
@@ -86,7 +89,7 @@ export function Certifications() {
       )}
       <div className="grid gap-5 sm:grid-cols-2">
         {shown.map((c, i) => (
-          <Reveal key={c.id} delay={(i % 2) * 0.1}>
+          <Reveal key={c.id} delay={(i % 2) * 0.06}>
             <article className={cn("group glass border-gradient relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-glow-violet", c.url && "cursor-pointer focus-within:ring-2 focus-within:ring-cyan/50")}>
               <div className="relative aspect-[16/9] overflow-hidden border-b border-glass-border bg-surface">
                 {c.image ? (
@@ -101,13 +104,9 @@ export function Certifications() {
                   <div className="relative grid size-full place-items-center">
                     <div className="bg-grid absolute inset-0 opacity-70" />
                     <div className="absolute inset-6 rounded-xl border border-dashed border-glass-border" />
-                    <div className="relative flex flex-col items-center gap-3 text-center">
-                      <div className="grid size-14 place-items-center rounded-2xl bg-gradient-brand-soft text-cyan">
-                        <ScrollText className="size-6" />
-                      </div>
-                      <span className="font-mono text-[0.7rem] tracking-[0.2em] text-muted-foreground">
-                        CERTIFICATE
-                      </span>
+                    <div className="relative flex flex-col items-center gap-2 text-muted-foreground">
+                      <ScrollText className="size-8 text-cyan/70" />
+                      <span className="font-mono text-[0.7rem] tracking-wider">Certificate preview soon</span>
                     </div>
                   </div>
                 )}

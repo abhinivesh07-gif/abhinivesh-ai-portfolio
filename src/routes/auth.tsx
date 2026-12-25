@@ -11,12 +11,12 @@ import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 
 const title = "Owner Sign In — Abhinivesh Purushothaman";
-const description = "Secure owner sign-in for managing the portfolio certificate collection.";
+const description = "Secure owner sign-in for managing the portfolio.";
 
 function safeRedirect(value: unknown): string {
   return typeof value === "string" && value.startsWith("/") && !value.startsWith("//")
     ? value
-    : "/admin/certificates";
+    : "/admin";
 }
 
 export const Route = createFileRoute("/auth")({
@@ -84,11 +84,11 @@ function AuthPage() {
         </a>
         <BrandLogo className="size-14" />
         <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-          <LockKeyhole className="size-4" /> Owner access
+          <LockKeyhole className="size-4" /> Owner access only
         </div>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-foreground">Manage your certificates</h1>
+        <h1 className="mt-3 font-display text-3xl font-semibold text-foreground">Manage your portfolio</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Sign in with the Google account for abhinivesh437@gmail.com. Only that owner account can edit the collection.
+          Sign in with the owner Google account for abhinivesh437@gmail.com. Visitors never see edit controls anywhere on the public site.
         </p>
 
         <div className="mt-7 grid gap-3">
@@ -120,7 +120,7 @@ function AuthPage() {
           </Button>
         </form>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-          There is no public account registration. Your certificate changes remain protected by owner permissions on the server.
+          There is no public account registration. Every portfolio edit is verified on the server against the owner role.
         </p>
       </section>
     </main>

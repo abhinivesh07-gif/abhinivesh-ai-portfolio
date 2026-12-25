@@ -70,7 +70,7 @@ export function Navbar() {
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  "nav-glow nav-underline relative rounded-full px-3 py-1.5 text-[0.82rem] font-medium transition-colors",
+                  "nav-glow nav-underline relative rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium transition-colors",
                   active === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >

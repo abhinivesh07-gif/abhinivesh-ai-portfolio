@@ -15,6 +15,7 @@ import { Resume } from "@/components/portfolio/Resume";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { AppShellExtras } from "@/components/portfolio/AppShellExtras";
+import { OwnerControls } from "@/components/portfolio/OwnerControls";
 import { CursorGlow } from "@/components/portfolio/CursorGlow";
 import { profile, socials } from "@/data/portfolio";
 
@@ -86,6 +87,7 @@ function Index() {
       </main>
       <Footer />
       <AppShellExtras />
+      <OwnerControls />
     </div>
     </>
   );

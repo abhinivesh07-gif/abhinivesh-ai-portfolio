@@ -1,9 +1,13 @@
 import { ArrowUp } from "lucide-react";
-import { navItems, profile } from "@/data/portfolio";
+import { navItems } from "@/data/portfolio";
+import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { Logo } from "./Navbar";
 import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
+  const { data } = usePortfolioContent();
+  const profile = data.profile;
+
   return (
     <footer className="relative border-t border-border">
       <div aria-hidden className="absolute inset-x-0 top-0 mx-auto h-px max-w-3xl bg-gradient-brand opacity-60" />
@@ -17,7 +21,7 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="eyebrow mb-4">Navigate</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
-              {[...navItems, { id: "education", label: "Education" } as const].map((item) => (
+              {navItems.map((item) => (
                 <li key={item.id}>
                   <a href={`#${item.id}`} className="text-sm text-muted-foreground transition-colors hover:text-cyan">
                     {item.label}
