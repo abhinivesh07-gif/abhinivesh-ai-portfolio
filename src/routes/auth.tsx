@@ -76,9 +76,9 @@ function AuthPage() {
   }
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-background px-5 py-16">
+    <main className="relative grid min-h-screen w-full max-w-full place-items-center overflow-x-clip bg-background px-4 py-12 sm:px-5 sm:py-16">
       <div className="pointer-events-none absolute left-1/2 top-0 size-[36rem] -translate-x-1/2 rounded-full bg-violet/15 blur-3xl" />
-      <section className="glass border-gradient relative w-full max-w-md rounded-3xl p-6 sm:p-8">
+      <section className="glass border-gradient relative w-full min-w-0 max-w-md rounded-3xl p-5 sm:p-8">
         <a href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
           <ArrowLeft className="size-4" /> Back to portfolio
         </a>
@@ -86,9 +86,9 @@ function AuthPage() {
         <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-cyan">
           <LockKeyhole className="size-4" /> Owner access only
         </div>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-foreground">Manage your portfolio</h1>
+        <h1 className="mt-3 font-display text-2xl font-semibold text-foreground sm:text-3xl">Manage your portfolio</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Sign in with the owner Google account for abhinivesh437@gmail.com. Visitors never see edit controls anywhere on the public site.
+          Only the portfolio owner's authorized email is permitted to sign in. Visitors never see edit controls anywhere on the public site.
         </p>
 
         <div className="mt-7 grid gap-3">
@@ -108,11 +108,11 @@ function AuthPage() {
         <form onSubmit={passwordSignIn} className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="owner-email">Email</Label>
-            <Input id="owner-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="h-11 rounded-xl border-glass-border bg-surface/60" />
+            <Input id="owner-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="owner-password">Password</Label>
-            <Input id="owner-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 rounded-xl border-glass-border bg-surface/60" />
+            <Input id="owner-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm" />
           </div>
           <Button type="submit" variant="outline" size="lg" disabled={Boolean(busy)}>
             {busy === "password" ? <Loader2 className="animate-spin" /> : <Mail />}

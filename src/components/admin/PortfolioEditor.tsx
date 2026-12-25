@@ -197,14 +197,14 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
 
   if (access.error || !access.data?.isAdmin) {
     return (
-      <main className="grid min-h-screen place-items-center bg-background px-5">
-        <section className="glass max-w-md rounded-3xl p-8 text-center">
+      <main className="grid min-h-screen w-full max-w-full place-items-center overflow-x-clip bg-background px-4">
+        <section className="glass w-full min-w-0 max-w-md rounded-3xl p-6 text-center sm:p-8">
           <ShieldX className="mx-auto size-10 text-destructive" />
           <h1 className="mt-5 font-display text-2xl font-semibold">Owner access required</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            This account is signed in, but it is not the portfolio owner. Sign in with abhinivesh437@gmail.com to edit this portfolio.
+            This account is signed in, but it is not authorized. Only the portfolio owner's email is permitted to edit this portfolio.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={() => void signOut()}>Switch account</Button>
             <Button asChild><Link to="/">View portfolio</Link></Button>
           </div>
@@ -214,17 +214,17 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
   }
 
   return (
-    <main className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-40 border-b border-glass-border bg-background/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <div className="flex items-center gap-3">
-            <BrandLogo className="size-9" />
-            <div>
-              <p className="font-display text-sm font-semibold text-foreground sm:text-base">Portfolio Owner Studio</p>
-              <p className="text-xs text-muted-foreground">Visible only to you · synced to GitHub</p>
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-background pb-24">
+      <header className="sticky top-0 z-40 w-full border-b border-glass-border bg-background/85 backdrop-blur-xl">
+        <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-8 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <BrandLogo className="size-8 shrink-0 sm:size-9" />
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-semibold text-foreground sm:text-base">Portfolio Owner Studio</p>
+              <p className="truncate text-xs text-muted-foreground">Visible only to you · synced to GitHub</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {dirty && (
               <span className="rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 font-mono text-[0.68rem] text-cyan">
                 Unsaved changes
@@ -249,11 +249,11 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow">Owner Workspace</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Edit your portfolio</h1>
+            <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">Edit your portfolio</h1>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Add, edit, reorder, or remove anything across every section. Public visitors never see these controls.
             </p>
@@ -288,7 +288,7 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
           </div>
         )}
 
-        <nav aria-label="Editor sections" className="mt-8 flex gap-2 overflow-x-auto pb-2">
+        <nav aria-label="Editor sections" className="mt-6 flex w-full max-w-full gap-2 overflow-x-auto pb-2 sm:mt-8">
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -298,7 +298,7 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all",
+                  "flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-all sm:px-4 sm:text-sm",
                   active
                     ? "border-cyan/50 bg-cyan/15 text-foreground shadow-glow"
                     : "border-glass-border bg-surface/40 text-muted-foreground hover:border-cyan/30 hover:text-foreground",
@@ -399,13 +399,13 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
 
 /* ---------- Shared helpers ---------- */
 
-const inputCls = "h-10 rounded-xl border-glass-border bg-surface/60";
+const inputCls = "h-10 w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm";
 const selectCls =
-  "h-10 w-full rounded-xl border border-glass-border bg-surface/60 px-3 text-sm text-foreground outline-none focus:border-cyan/60";
+  "h-10 w-full min-w-0 rounded-xl border border-glass-border bg-surface/60 px-3 text-base text-foreground outline-none focus:border-cyan/60 sm:text-sm";
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 gap-1.5">
       <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">{label}</Label>
       {children}
     </div>
@@ -430,7 +430,7 @@ function FileField({
   onChange: (file: File | null) => void;
 }) {
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 gap-1.5">
       <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">{label}</Label>
       <label
         htmlFor={id}
@@ -584,7 +584,7 @@ function ProjectsTab({
           <Input id="proj-sub" value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} className={inputCls} />
         </Field>
         <Field label="Description" htmlFor="proj-desc">
-          <Textarea id="proj-desc" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="rounded-xl border-glass-border bg-surface/60" />
+          <Textarea id="proj-desc" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm" />
         </Field>
         <Field label="Technologies (comma separated)" htmlFor="proj-tech">
           <Input id="proj-tech" placeholder="React, PyTorch, FastAPI" value={techText} onChange={(e) => setTechText(e.target.value)} className={inputCls} />
@@ -850,7 +850,7 @@ function SkillsTab({
 
           <div className="mt-4 grid gap-2.5">
             {group.skills.map((skill, sIdx) => (
-              <div key={sIdx} className="grid grid-cols-[1fr_150px_auto] gap-2">
+              <div key={sIdx} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_150px_auto]">
                 <Input
                   value={skill.name}
                   placeholder="Skill name"
@@ -947,7 +947,7 @@ function ExperienceTab({
             <DeleteButton title={item.title} onConfirm={() => onChange(items.filter((_, i) => i !== idx))} />
           </div>
           <Field label="Description" htmlFor={`exp-desc-${idx}`}>
-            <Textarea id={`exp-desc-${idx}`} rows={2} value={item.description} onChange={(e) => patch(idx, { description: e.target.value })} className="rounded-xl border-glass-border bg-surface/60" />
+            <Textarea id={`exp-desc-${idx}`} rows={2} value={item.description} onChange={(e) => patch(idx, { description: e.target.value })} className="w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm" />
           </Field>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Date (optional)" htmlFor={`exp-date-${idx}`}>
@@ -1189,7 +1189,7 @@ function ProfileTab({
           <Input id="p-tag" value={draft.profile.tagline} onChange={(e) => onChange((c) => ({ ...c, profile: { ...c.profile, tagline: e.target.value } }))} className={inputCls} />
         </Field>
         <Field label="Hero Description" htmlFor="p-desc">
-          <Textarea id="p-desc" rows={2} value={draft.profile.heroDescription} onChange={(e) => onChange((c) => ({ ...c, profile: { ...c.profile, heroDescription: e.target.value } }))} className="rounded-xl border-glass-border bg-surface/60" />
+          <Textarea id="p-desc" rows={2} value={draft.profile.heroDescription} onChange={(e) => onChange((c) => ({ ...c, profile: { ...c.profile, heroDescription: e.target.value } }))} className="w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm" />
         </Field>
         <FileField
           label="Upload Profile Photo (optional)"
@@ -1202,10 +1202,10 @@ function ProfileTab({
         />
       </section>
 
-      <section className="glass grid gap-4 rounded-2xl p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="glass grid w-full min-w-0 gap-4 rounded-2xl p-4 sm:p-6">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-lg font-semibold">Resume PDF & Preview</h3>
-          <span className="font-mono text-xs text-cyan">Active: {draft.resume.fileName}</span>
+          <span className="max-w-full truncate font-mono text-xs text-cyan">Active: {draft.resume.fileName}</span>
         </div>
         <p className="text-xs text-muted-foreground">
           Uploading a new Resume PDF automatically saves and updates the live Resume section (and clears the old preview image so your new PDF displays immediately).
@@ -1302,7 +1302,7 @@ function ProfileTab({
                   about: { ...c.about, paragraphs: c.about.paragraphs.map((val, i) => (i === idx ? e.target.value : val)) },
                 }))
               }
-              className="rounded-xl border-glass-border bg-surface/60"
+              className="w-full min-w-0 rounded-xl border-glass-border bg-surface/60 text-base sm:text-sm"
             />
             <Button
               variant="ghost"
