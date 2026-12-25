@@ -103,19 +103,48 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
   }, [contentQuery.data, dirty]);
 
   async function uploadAsset(file: File, kind: "image" | "document"): Promise<string> {
-    const allowed = kind === "image" ? ["image/jpeg", "image/png", "image/webp"] : ["application/pdf"];
-    if (!allowed.includes(file.type)) {
-      throw new Error(kind === "image" ? "Use a JPG, PNG, or WebP image." : "Use a PDF file.");
+    const rawExt = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") ?? "";
+    const mimeMap: Record<string, string> = {
+      pdf: "application/pdf",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      png: "image/png",
+      webp: "image/webp",
+    };
+
+    let contentType = file.type;
+    if (kind === "document") {
+      if (contentType === "application/pdf" || contentType === "application/x-pdf" || rawExt === "pdf") {
+        contentType = "application/pdf";
+      } else {
+        throw new Error("Please select a valid PDF file.");
+      }
+    } else {
+      const allowedImages = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedImages.includes(contentType)) {
+        const inferred = mimeMap[rawExt];
+        if (inferred && allowedImages.includes(inferred)) {
+          contentType = inferred;
+        } else {
+          throw new Error("Please select a JPG, PNG, or WebP image.");
+        }
+      }
     }
+
     if (file.size > 10 * 1024 * 1024) {
       throw new Error("Files must be 10 MB or smaller.");
     }
-    const ext =
-      file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || (kind === "image" ? "jpg" : "pdf");
+
+    const ext = kind === "document" ? "pdf" : rawExt || (contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg");
     const path = `${crypto.randomUUID()}/${kind}.${ext}`;
-    const { error } = await supabase.storage.from(CERTIFICATE_BUCKET).upload(path, file, { contentType: file.type });
-    if (error) throw new Error(error.message);
-    return `${CERTIFICATE_BUCKET}/${path}`;
+    setBusy("upload");
+    try {
+      const { error } = await supabase.storage.from(CERTIFICATE_BUCKET).upload(path, file, { contentType });
+      if (error) throw new Error(error.message);
+      return `${CERTIFICATE_BUCKET}/${path}`;
+    } finally {
+      setBusy("");
+    }
   }
 
   async function persist(nextContent: PortfolioContent, message?: string) {
@@ -356,6 +385,10 @@ export function PortfolioEditor({ initialTab = "projects" }: { initialTab?: Edit
               uploadAsset={uploadAsset}
               onChange={updateDraft}
               onSave={() => void persist(draft, "Profile & links updated and synced.").catch(() => {})}
+              onSaveContent={async (next, message) => {
+                setDraft(next);
+                await persist(next, message);
+              }}
             />
           )}
         </div>
@@ -384,12 +417,16 @@ function FileField({
   id,
   accept,
   file,
+  uploading = false,
+  disabled = false,
   onChange,
 }: {
   label: string;
   id: string;
   accept: string;
   file: File | null;
+  uploading?: boolean;
+  disabled?: boolean;
   onChange: (file: File | null) => void;
 }) {
   return (
@@ -397,17 +434,30 @@ function FileField({
       <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">{label}</Label>
       <label
         htmlFor={id}
-        className="flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-glass-border bg-surface/40 px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-cyan/50 hover:text-foreground"
+        className={cn(
+          "flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-glass-border bg-surface/40 px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-cyan/50 hover:text-foreground",
+          (uploading || disabled) && "cursor-not-allowed opacity-60",
+        )}
       >
-        <Upload className="size-4 shrink-0 text-cyan" />
-        <span className="truncate">{file?.name ?? "Upload file (up to 10 MB)"}</span>
+        {uploading ? (
+          <Loader2 className="size-4 shrink-0 animate-spin text-cyan" />
+        ) : (
+          <Upload className="size-4 shrink-0 text-cyan" />
+        )}
+        <span className="truncate">
+          {uploading ? "Uploading…" : file?.name ?? "Upload file (up to 10 MB)"}
+        </span>
       </label>
       <input
         id={id}
         type="file"
         accept={accept}
+        disabled={uploading || disabled}
         className="sr-only"
-        onChange={(e) => onChange(e.target.files?.[0] ?? null)}
+        onChange={(e) => {
+          onChange(e.target.files?.[0] ?? null);
+          e.target.value = "";
+        }}
       />
     </div>
   );
@@ -1036,28 +1086,46 @@ function ProfileTab({
   uploadAsset,
   onChange,
   onSave,
+  onSaveContent,
 }: {
   draft: PortfolioContent;
   busy: string;
   uploadAsset: (file: File, kind: "image" | "document") => Promise<string>;
   onChange: (updater: (current: PortfolioContent) => PortfolioContent) => void;
   onSave: () => void;
+  onSaveContent: (next: PortfolioContent, message?: string) => Promise<void>;
 }) {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [resumePreviewFile, setResumePreviewFile] = useState<File | null>(null);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [uploadingTarget, setUploadingTarget] = useState<"resume" | "resumePreview" | "photo" | "">("");
 
-  async function applyFile(file: File | null, target: "resume" | "photo") {
+  async function applyFile(file: File | null, target: "resume" | "resumePreview" | "photo") {
     if (!file) return;
+    setUploadingTarget(target);
     try {
       const path = await uploadAsset(file, target === "resume" ? "document" : "image");
       if (target === "resume") {
+        const nextFileName = file.name.trim() || "Abhinivesh_Purushothaman_Resume.pdf";
+        const updated: PortfolioContent = {
+          ...draft,
+          profile: { ...draft.profile, resumeUrl: path },
+          resume: {
+            ...draft.resume,
+            pdfUrl: path,
+            fileName: nextFileName,
+            previewImage: "",
+          },
+        };
+        setResumeFile(file);
+        await onSaveContent(updated, "New resume uploaded and published!");
+      } else if (target === "resumePreview") {
         onChange((c) => ({
           ...c,
-          profile: { ...c.profile, resumeUrl: path },
-          resume: { ...c.resume, pdfUrl: path },
+          resume: { ...c.resume, previewImage: path },
         }));
-        setResumeFile(file);
-        toast.success("Resume uploaded. Click Save Profile to publish.");
+        setResumePreviewFile(file);
+        toast.success("Resume preview uploaded. Click Save Profile to publish.");
       } else {
         onChange((c) => ({ ...c, profile: { ...c.profile, photo: path } }));
         setPhotoFile(file);
@@ -1065,6 +1133,8 @@ function ProfileTab({
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Upload failed.");
+    } finally {
+      setUploadingTarget("");
     }
   }
 
@@ -1072,7 +1142,9 @@ function ProfileTab({
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-xl font-semibold">Profile, About & Socials</h2>
-        <Button variant="hero" size="sm" disabled={Boolean(busy)} onClick={onSave}><Save /> Save Profile</Button>
+        <Button variant="hero" size="sm" disabled={Boolean(busy) || Boolean(uploadingTarget)} onClick={onSave}>
+          {busy === "save" ? <Loader2 className="animate-spin" /> : <Save />} Save Profile
+        </Button>
       </div>
 
       <section className="glass grid gap-4 rounded-2xl p-6">
@@ -1119,10 +1191,78 @@ function ProfileTab({
         <Field label="Hero Description" htmlFor="p-desc">
           <Textarea id="p-desc" rows={2} value={draft.profile.heroDescription} onChange={(e) => onChange((c) => ({ ...c, profile: { ...c.profile, heroDescription: e.target.value } }))} className="rounded-xl border-glass-border bg-surface/60" />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FileField label="Upload Profile Photo (optional)" id="p-photo" accept="image/jpeg,image/png,image/webp" file={photoFile} onChange={(f) => void applyFile(f, "photo")} />
-          <FileField label="Upload New Resume PDF" id="p-resume" accept="application/pdf" file={resumeFile} onChange={(f) => void applyFile(f, "resume")} />
+        <FileField
+          label="Upload Profile Photo (optional)"
+          id="p-photo"
+          accept="image/jpeg,image/png,image/webp"
+          file={photoFile}
+          uploading={uploadingTarget === "photo"}
+          disabled={Boolean(busy)}
+          onChange={(f) => void applyFile(f, "photo")}
+        />
+      </section>
+
+      <section className="glass grid gap-4 rounded-2xl p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-semibold">Resume PDF & Preview</h3>
+          <span className="font-mono text-xs text-cyan">Active: {draft.resume.fileName}</span>
         </div>
+        <p className="text-xs text-muted-foreground">
+          Uploading a new Resume PDF automatically saves and updates the live Resume section (and clears the old preview image so your new PDF displays immediately).
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FileField
+            label="Upload New Resume PDF (auto-saves)"
+            id="p-resume"
+            accept="application/pdf,.pdf"
+            file={resumeFile}
+            uploading={uploadingTarget === "resume"}
+            disabled={Boolean(busy)}
+            onChange={(f) => void applyFile(f, "resume")}
+          />
+          <FileField
+            label="Upload Resume Preview Image (optional)"
+            id="p-resume-preview"
+            accept="image/jpeg,image/png,image/webp"
+            file={resumePreviewFile}
+            uploading={uploadingTarget === "resumePreview"}
+            disabled={Boolean(busy)}
+            onChange={(f) => void applyFile(f, "resumePreview")}
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Resume File Name" htmlFor="r-filename">
+            <Input
+              id="r-filename"
+              value={draft.resume.fileName}
+              onChange={(e) => onChange((c) => ({ ...c, resume: { ...c.resume, fileName: e.target.value } }))}
+              className={inputCls}
+            />
+          </Field>
+          <Field label="Resume PDF Link" htmlFor="r-pdfurl">
+            <Input
+              id="r-pdfurl"
+              value={draft.resume.pdfUrl}
+              onChange={(e) =>
+                onChange((c) => ({
+                  ...c,
+                  profile: { ...c.profile, resumeUrl: e.target.value },
+                  resume: { ...c.resume, pdfUrl: e.target.value },
+                }))
+              }
+              className={inputCls}
+            />
+          </Field>
+        </div>
+        <Field label="Resume Preview Image Link (leave blank to preview PDF directly)" htmlFor="r-prevurl">
+          <Input
+            id="r-prevurl"
+            placeholder="Leave blank to show the live PDF preview"
+            value={draft.resume.previewImage}
+            onChange={(e) => onChange((c) => ({ ...c, resume: { ...c.resume, previewImage: e.target.value } }))}
+            className={inputCls}
+          />
+        </Field>
       </section>
 
       <section className="glass grid gap-4 rounded-2xl p-6">

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { defaultPortfolioContent } from "@/data/portfolio";
 import certificatesJson from "@/data/certificates.json";
-import { isSafeExternalUrl, portfolioContentSchema } from "./portfolio-content";
+import { isPortfolioReferencedAsset, isSafeExternalUrl, portfolioContentSchema } from "./portfolio-content";
 
 describe("Portfolio content schema & seed data", () => {
   it("validates the complete bundled portfolio-content.json", () => {
@@ -39,5 +39,28 @@ describe("Portfolio content schema & seed data", () => {
     expect(isSafeExternalUrl("https://github.com/abhinivesh07-gif/DERMASCAN-")).toBe(true);
     expect(isSafeExternalUrl("javascript:alert(1)")).toBe(false);
     expect(isSafeExternalUrl("http://insecure.example.com")).toBe(false);
+  });
+
+  it("authorizes uploaded assets referenced anywhere in the live portfolio content", () => {
+    const resumePdf = "certificate-files/abc/resume.pdf";
+    const resumeImg = "certificate-files/abc/preview.png";
+    const photo = "certificate-files/abc/photo.jpg";
+    const projImg = "certificate-files/abc/project.webp";
+    const certUrl = "certificate-files/abc/cert.pdf";
+    const sample = {
+      ...defaultPortfolioContent,
+      profile: { ...defaultPortfolioContent.profile, resumeUrl: resumePdf, photo },
+      resume: { ...defaultPortfolioContent.resume, pdfUrl: resumePdf, previewImage: resumeImg },
+      projects: [{ ...defaultPortfolioContent.projects[0]!, image: projImg }],
+      certifications: [{ ...defaultPortfolioContent.certifications[0]!, url: certUrl }],
+    };
+
+    expect(isPortfolioReferencedAsset(sample, resumePdf)).toBe(true);
+    expect(isPortfolioReferencedAsset(sample, resumeImg)).toBe(true);
+    expect(isPortfolioReferencedAsset(sample, photo)).toBe(true);
+    expect(isPortfolioReferencedAsset(sample, projImg)).toBe(true);
+    expect(isPortfolioReferencedAsset(sample, certUrl)).toBe(true);
+    expect(isPortfolioReferencedAsset(sample, "certificate-files/other/unreferenced.pdf")).toBe(false);
+    expect(isPortfolioReferencedAsset(sample, "")).toBe(false);
   });
 });

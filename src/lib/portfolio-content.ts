@@ -192,3 +192,26 @@ export function slugifyId(text: string): string {
     .slice(0, 48);
   return base || `item-${Date.now().toString(36)}`;
 }
+
+/**
+ * Checks whether a storage asset path (e.g. `certificate-files/...`) is
+ * actively referenced by any public field of the live portfolio content.
+ */
+export function isPortfolioReferencedAsset(content: PortfolioContent, resource: string): boolean {
+  if (!resource) return false;
+  if (
+    content.profile.resumeUrl === resource ||
+    content.profile.photo === resource ||
+    content.resume.pdfUrl === resource ||
+    content.resume.previewImage === resource
+  ) {
+    return true;
+  }
+  if (content.projects.some((project) => project.image === resource)) {
+    return true;
+  }
+  if (content.certifications.some((cert) => cert.url === resource || cert.image === resource)) {
+    return true;
+  }
+  return false;
+}
