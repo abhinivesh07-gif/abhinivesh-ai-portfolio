@@ -6,6 +6,7 @@ import { ArrowUpRight, CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Se
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { buildMailtoFallbackUrl, sendContactEmail } from "@/lib/contact-email";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
 import { usePortfolioContent } from "@/hooks/use-portfolio-content";
 import { Reveal, Section, SectionHeading } from "./primitives";
@@ -84,6 +85,7 @@ export function Contact() {
   const { data } = usePortfolioContent();
   const { profile, socials } = data;
   const [sent, setSent] = useState(false);
+  const [lastMailtoUrl, setLastMailtoUrl] = useState("");
   const {
     register,
     handleSubmit,
@@ -98,9 +100,10 @@ export function Contact() {
   const [lastSent, setLastSent] = useState<{ key: string; at: number } | null>(null);
 
   const onSubmit = async (values: ContactValues) => {
-    // Bots fill hidden fields; pretend success without storing anything.
+    // Bots fill hidden fields; pretend success without storing or emailing anything.
     if (honeypot) {
       reset();
+      setLastMailtoUrl("");
       setSent(true);
       return;
     }
@@ -113,15 +116,31 @@ export function Contact() {
       );
       return;
     }
-    const { error } = await supabase.from("contact_messages").insert(values);
-    if (error) {
-      toast.error("Your message couldn't be sent. Please try again in a moment.");
+
+    const dbPromise = Promise.resolve(supabase.from("contact_messages").insert(values))
+      .then((res) => ({ ok: !res.error }))
+      .catch(() => ({ ok: false }));
+
+    const emailPromise = socials.email
+      ? sendContactEmail(socials.email, values)
+      : Promise.resolve({ ok: false as const, error: "No email configured" });
+
+    const [dbResult, emailResult] = await Promise.all([dbPromise, emailPromise]);
+
+    if (!dbResult.ok && !emailResult.ok) {
+      toast.error("Your message couldn't be sent. Please try emailing directly.");
       return;
     }
+
     setLastSent({ key, at: Date.now() });
+    setLastMailtoUrl(!emailResult.ok && socials.email ? buildMailtoFallbackUrl(socials.email, values) : "");
     reset();
     setSent(true);
-    toast.success("Message sent! I'll get back to you soon.");
+    if (emailResult.ok) {
+      toast.success("Message sent to my email! I'll get back to you soon.");
+    } else {
+      toast.success("Message saved! You can also send a direct copy via your email app.");
+    }
   };
 
   return (
@@ -179,11 +198,22 @@ export function Contact() {
                   </div>
                   <h3 className="mt-6 text-2xl font-semibold text-foreground">Message sent successfully!</h3>
                   <p className="mt-2 max-w-sm text-muted-foreground">
-                    Thanks for reaching out. I'll read your message and get back to you soon.
+                    {lastMailtoUrl
+                      ? "Your message has been saved. If you'd like to ensure instant inbox delivery, click below to also send it via your email app."
+                      : "Thanks for reaching out. Your message has been sent directly to my email inbox and I'll reply soon."}
                   </p>
-                  <Button variant="glass" size="pill" className="mt-8" onClick={() => setSent(false)}>
-                    Send another message
-                  </Button>
+                  <div className="mt-8 flex flex-wrap justify-center gap-3">
+                    {lastMailtoUrl && (
+                      <Button asChild variant="hero" size="pill">
+                        <a href={lastMailtoUrl}>
+                          <Mail /> Also open in your email app
+                        </a>
+                      </Button>
+                    )}
+                    <Button variant="glass" size="pill" onClick={() => { setSent(false); setLastMailtoUrl(""); }}>
+                      Send another message
+                    </Button>
+                  </div>
                 </motion.div>
               ) : (
                 <motion.form
