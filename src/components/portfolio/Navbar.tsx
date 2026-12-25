@@ -1,14 +1,49 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navItems, profile } from "@/data/portfolio";
+import { createOwnerHoldController } from "@/lib/owner-hold";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "./BrandLogo";
 
 export function Logo() {
+  const navigate = useNavigate();
+  const holdRef = useRef<ReturnType<typeof createOwnerHoldController> | null>(null);
+
+  useEffect(() => {
+    const controller = createOwnerHoldController(() => {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(35);
+      }
+      void navigate({ to: "/admin", search: { tab: "projects" } });
+    });
+    holdRef.current = controller;
+    return () => {
+      controller.dispose();
+      holdRef.current = null;
+    };
+  }, [navigate]);
+
   return (
-    <a href="#home" className="group flex items-center gap-2.5" aria-label={`${profile.name} — home`}>
+    <a
+      href="#home"
+      className="group flex select-none items-center gap-2.5"
+      style={{ WebkitTouchCallout: "none" }}
+      aria-label={`${profile.name} — home`}
+      onPointerDown={(e) => holdRef.current?.start(e)}
+      onPointerMove={(e) => holdRef.current?.move(e)}
+      onPointerUp={() => holdRef.current?.cancel()}
+      onPointerCancel={() => holdRef.current?.cancel()}
+      onPointerLeave={() => holdRef.current?.cancel()}
+      onContextMenu={(e) => e.preventDefault()}
+      onClick={(e) => {
+        if (holdRef.current?.consumeTriggered()) {
+          e.preventDefault();
+        }
+      }}
+    >
       <BrandLogo className="size-9" />
       <span className="hidden font-display text-[0.95rem] font-semibold tracking-tight text-foreground sm:block">
         {profile.firstName}
